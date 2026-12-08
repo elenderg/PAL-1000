@@ -1,10 +1,14 @@
 # PDF
+
 [PdfFontDescriptor](https://docs.devexpress.com/OfficeFileAPI/DevExpress.Pdf.PdfFontDescriptor._properties)  
 
 # Multimídia do Windows  
+
 [PlaySound](https://learn.microsoft.com/pt-br/previous-versions/dd743680(v=vs.85))  
 [ISpVoice](https://learn.microsoft.com/pt-br/previous-versions/windows/desktop/ee413476(v=vs.85))  
+
 # Estruturas
+
 [ABC](https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/ns-wingdi-ABC)  
 [ADDRINFOA](https://learn.microsoft.com/pt-br/windows/win32/api/ws2def/ns-ws2def-addrinfoa)  
 [BitmapData](https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusimaging/nl-gdiplusimaging-bitmapdata)  
@@ -32,13 +36,17 @@
 [WSADATA](https://learn.microsoft.com/pt-br/windows/win32/api/winsock/ns-winsock-wsadata)   
 
 # [Caixas de diálogo comuns](https://learn.microsoft.com/pt-br/windows/win32/dlgbox/common-dialog-box-library?redirectedfrom=MSDN)
+
 [PrintDlgEx](https://learn.microsoft.com/pt-br/previous-versions/windows/desktop/legacy/ms646942(v=vs.85))  
+
 # [Console](https://learn.microsoft.com/pt-br/windows/console/console-functions)
+
 [AllocConsole](https://learn.microsoft.com/pt-br/windows/console/allocconsole)  
 [FreeConsole](https://learn.microsoft.com/pt-br/windows/console/freeconsole)  
 [GetStdHandle](https://learn.microsoft.com/pt-br/windows/console/getstdhandle)  
 
 # [COM (Component Object Model)](https://learn.microsoft.com/pt-br/windows/win32/api/_com/)
+
 [CLSCTX](https://learn.microsoft.com/pt-br/windows/desktop/api/wtypesbase/ne-wtypesbase-clsctx)  
 [CLSIDFromString](https://learn.microsoft.com/pt-br/windows/win32/api/combaseapi/nf-combaseapi-clsidfromstring)  
 [CoCreateInstance](https://learn.microsoft.com/pt-br/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstance)  
@@ -46,7 +54,9 @@
 [CoUninitialize](https://learn.microsoft.com/pt-br/windows/win32/api/combaseapi/nf-combaseapi-couninitialize)  
 [CreateStreamOnHGlobal](https://learn.microsoft.com/pt-br/windows/win32/api/combaseapi/nf-combaseapi-createstreamonhglobal)  
 [GetLastError](https://learn.microsoft.com/pt-br/windows/win32/api/errhandlingapi/nf-errhandlingapi-getlasterror)  
+
 # [Arquivos e Diretórios](https://learn.microsoft.com/pt-br/windows/win32/api/_fs/)
+
 [CreateDirectoryA](https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-createdirectorya)  
 [CreateFileA](https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-createfilea)  
 [DeleteFileA](https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-deletefilea)  
@@ -64,6 +74,7 @@
 [SetFileAttributesA](https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-setfileattributesa)  
 [SetFilePointer](https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-setfilepointer)  
 [WriteFile](https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-writefile)  
+
 # [GDI+](https://learn.microsoft.com/pt-br/windows/win32/api/_gdiplus/)
 
 [Bitmap (clone)](https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusheaders/nf-gdiplusheaders-bitmap-clone(int_int_int_int_pixelformat))  
@@ -73,22 +84,31 @@
 [GdiplusStartup](https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusinit/nf-gdiplusinit-gdiplusstartup)  
 
 [GDIplus Bitmap](https://learn.microsoft.com/pt-br/windows/win32/gdiplus/-gdiplus-bitmap-flat)  
-[ImageAttributes](https://learn.microsoft.com/pt-br/windows/win32/gdiplus/-gdiplus-imageattributes-flat)  
+[ImageAttributes](https://learn.microsoft.com/pt-br/windows/win32/gdiplus/-gdiplus-imageattributes-flat) 
+
 # Kernel
+
 ## [Handle](https://learn.microsoft.com/pt-br/windows/win32/api/handleapi/)
+
 [CloseHandle](https://learn.microsoft.com/pt-br/windows/win32/api/handleapi/nf-handleapi-closehandle)  
+
 ## [Heap](https://learn.microsoft.com/pt-br/windows/win32/api/heapapi/)
+
 [GetProcessHeap](https://learn.microsoft.com/pt-br/windows/win32/api/heapapi/nf-heapapi-getprocessheap)  
 [HeapAlloc](https://learn.microsoft.com/pt-br/windows/win32/api/heapapi/nf-heapapi-heapalloc)  
 [HeapReAlloc](https://learn.microsoft.com/pt-br/windows/win32/api/heapapi/nf-heapapi-heaprealloc)  
+
 ## [Serviços do sistema -  Acesso a dados e armazenamento](https://learn.microsoft.com/pt-br/windows/win32/api/_fs/)
+
 [GetModuleFileNameA](https://learn.microsoft.com/pt-br/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamea)  
 [GetModuleHandleA](https://learn.microsoft.com/pt-br/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlea)  
 [GetProcAddress](https://learn.microsoft.com/pt-br/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress)  
 [LoadLibraryA](https://learn.microsoft.com/pt-br/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibrarya)  
 [IStream](https://learn.microsoft.com/pt-br/windows/win32/api/objidl/nn-objidl-istream)  
 [GetEnvironmentVariableA](https://learn.microsoft.com/pt-br/windows/win32/api/processenv/nf-processenv-getenvironmentvariablea)  
-### [Winbase](https://learn.microsoft.com/pt-br/windows/win32/api/winbase/)
+
+## [Winbase](https://learn.microsoft.com/pt-br/windows/win32/api/winbase/)
+
 [CopyFileA](https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-copyfilea)  
 [GlobalAlloc](https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globalalloc)  
 [GlobalAlloc](https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globalalloc)  
@@ -97,24 +117,32 @@
 [GlobalUnlock](https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globalunlock)  
 [MoveFileA](https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-movefilea)  
 [MulDiv](https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-muldiv)  
+
 ## [Processos e threads](https://learn.microsoft.com/pt-br/windows/win32/api/_processthreadsapi/)
+
 [CreateProcessA](https://learn.microsoft.com/pt-br/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessa)  
 [CreateThread](https://learn.microsoft.com/pt-br/windows/win32/api/processthreadsapi/nf-processthreadsapi-createthread)  
 [TerminateProcess](https://learn.microsoft.com/pt-br/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess)  
 [PROCESS_INFORMATION](https://learn.microsoft.com/pt-br/windows/win32/api/processthreadsapi/ns-processthreadsapi-process_information)  
 [STARTUPINFOA](https://learn.microsoft.com/pt-br/windows/win32/api/processthreadsapi/ns-processthreadsapi-startupinfoa)  
+
 ## [Shell](https://learn.microsoft.com/pt-br/windows/win32/api/_shell/)
+
 [ColorHLSToRGB](https://learn.microsoft.com/pt-br/windows/win32/api/shlwapi/nf-shlwapi-colorhlstorgb)  
 [ColorRGBToHLS](https://learn.microsoft.com/pt-br/windows/win32/api/shlwapi/nf-shlwapi-colorrgbtohls)  
+
 ## [Serviços do sistema](https://learn.microsoft.com/pt-br/windows/win32/api/_base/)
+
 [Sleep](https://learn.microsoft.com/pt-br/windows/win32/api/synchapi/nf-synchapi-sleep)  
 [WaitForSingleObject](https://learn.microsoft.com/pt-br/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject)  
 [GetLocalTime](https://learn.microsoft.com/pt-br/windows/win32/api/sysinfoapi/nf-sysinfoapi-getlocaltime)  
 [GetTickCount](https://learn.microsoft.com/pt-br/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount)  
 [FileTimeToSystemTime](https://learn.microsoft.com/pt-br/windows/win32/api/timezoneapi/nf-timezoneapi-filetimetosystemtime)  
 [Beep](https://learn.microsoft.com/pt-br/windows/win32/api/utilapiset/nf-utilapiset-beep)  
-# [Segurança, criptografia e identidade](https://learn.microsoft.com/pt-br/windows/win32/api/_security/)
-[Cryptographic Service Providers](https://learn.microsoft.com/pt-br/windows/win32/seccertenroll/cryptoapi-cryptographic-service-providers)  
+
+## [Segurança, criptografia e identidade](https://learn.microsoft.com/pt-br/windows/win32/api/_security/)
+
+[Cryptographic Service Providers](https://learn.microsoft.com/pt-br/windows/win32/seccertenrollcryptoapi-cryptographic-service-providers)  
 [CryptAcquireContextA](https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-cryptacquirecontexta)  
 [CryptCreateHash](https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-cryptcreatehash)  
 [CryptDecrypt](https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-cryptdecrypt)  
@@ -124,7 +152,9 @@
 [CryptEncrypt](https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-cryptencryp)  
 [CryptHashData](https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-crypthashdata)  
 [CryptReleaseContext](https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-cryptreleasecontext)  
-# [GDI - Graphics Device Interface](https://learn.microsoft.com/pt-br/windows/win32/api/_gdi/)
+
+## [GDI - Graphics Device Interface](https://learn.microsoft.com/pt-br/windows/win32/api/_gdi/)
+
 [RemoveFontMemResourceEx](https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-RemoveFontMemResourceEx)  
 [AddFontMemResourceEx](https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-addfontmemresourceex)  
 [BeginPath](https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-beginpath)  
@@ -213,8 +243,7 @@
 [OpenClipboard](https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-openclipboard)  
 [PeekMessageA](https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-peekmessagea)  
 [PostMessageA](https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-postmessagea)  
-[PostQuitMessage](https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-postquitmessage)  
-[RegisterClassExA](https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-registerclassexa)  
+[PostQuitMessage](httpss://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-registerclassexa)  
 [ScreenToClient](https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-screentoclient)  
 [SetCursor](https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-setcursor)  
 [SetFocus](https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-setfocus)  
@@ -222,84 +251,89 @@
 [ShowWindow](https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-showwindow)  
 [TranslateMessage](https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-translatemessage)  
 [ValidateRect](https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-validaterect)  
-# [WinHttp](https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpclosehandle)
+
+## [WinHttp](https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/)
+
 [WinHttpCloseHandle](https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpclosehandle)  
 [WinHttpOpen](https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpopen)  
 [WinHttpOpenRequest](https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpopenrequest)  
 [WinHttpQueryDataAvailable](https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpquerydataavailable)  
 [WinHttpReadData](https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpreaddata)  
 [WinHttpReceiveResponse](https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpreceiveresponse)  
-# [Internet](https://learn.microsoft.com/pt-br/windows/win32/api/_wininet/)
+
+## [Internet](https://learn.microsoft.com/pt-br/windows/win32/api/_wininet/)
+
 [InternetCloseHandle](https://learn.microsoft.com/pt-br/windows/win32/api/wininet/nf-wininet-internetclosehandle)  
 [InternetCrackUrlA](https://learn.microsoft.com/pt-br/windows/win32/api/wininet/nf-wininet-internetcrackurla)  
 [InternetOpenA](https://learn.microsoft.com/pt-br/windows/win32/api/wininet/nf-wininet-internetopena)  
 [InternetOpenUrlA](https://learn.microsoft.com/pt-br/windows/win32/api/wininet/nf-wininet-internetopenurla)  
 [InternetReadFile](https://learn.microsoft.com/pt-br/windows/win32/api/wininet/nf-wininet-internetreadfile)  
-# [Windows Sockets 2](https://learn.microsoft.com/pt-br/windows/win32/api/_winsock/)
+
+## [Windows Sockets 2](https://learn.microsoft.com/pt-br/windows/win32/api/_winsock/)
 
 [connect](https://learn.microsoft.com/pt-br/windows/win32/api/winsock2/nf-winsock2-connect)  
 [closesocket](https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-closesocket)  
 [freeaddrinfo](https://learn.microsoft.com/pt-br/windows/win32/api/ws2tcpip/nf-ws2tcpip-freeaddrinfo)  
 [getaddrinfo](https://learn.microsoft.com/pt-br/windows/win32/api/ws2tcpip/nf-ws2tcpip-getaddrinfo)  
-[inet_ntoa](https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-inet_ntoa)  
-[recv](https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-recv)  
+[inet_ntoa](https://leicrosoft.com/pt-br/windows/win32/api/winsock/nf-winsock-recv)  
 [setsockopt](https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-setsockopt)  
 [socket](https://learn.microsoft.com/pt-br/windows/win32/api/winsock2/nf-winsock2-socket)  
 [WSACleanup](https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-wsacleanup)  
 [WSAGetLastError](https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-wsagetlasterror)  
 [WSAStartup](https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-wsastartup)  
 
-# Mensagens
+# [Mensagens](https://learn.microsoft.com/pt-br/windows/win32/winmsg/windowing)
 
 [Virtual Key Codes](https://learn.microsoft.com/pt-br/windows/win32/inputdev/virtual-key-codes)  
-
 [WM_SETCURSOR](https://learn.microsoft.com/pt-br/windows/win32/menurc/wm-setcursor)  
 
-## Mensagens de Janela:
+## [Mensagens de Janela](https://learn.microsoft.com/pt-br/windows/win32/winmsg/window-messages)
   
 [WM_ACTIVATE](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-activate)  
-WM_CLOSE  
+[WM_CLOSE](https://learn.microsoft.com/pt-br/windows/win32/winmsg/wm-close)  
 [WM_CREATE](https://learn.microsoft.com/pt-br/windows/win32/winmsg/wm-create)  
 [WM_DESTROY](https://learn.microsoft.com/pt-br/windows/win32/winmsg/wm-destroy)  
-WM_SIZE  
-WM_MOVE  
-WM_SETFOCUS  
-WM_KILLFOCUS  
-WM_SHOWWINDOW  
+[WM_SIZE](https://learn.microsoft.com/pt-br/windows/win32/winmsg/wm-size)  
+[WM_MOVE](https://learn.microsoft.com/pt-br/windows/win32/winmsg/wm-move)  
+[WM_SETFOCUS](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-setfocus)  
+[WM_KILLFOCUS](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-killfocus)  
+[WM_SHOWWINDOW](https://learn.microsoft.com/pt-br/windows/win32/winmsg/wm-showwindow)  
   
-## Mensagens de Teclado e Mouse:  
+## [Mensagens de Teclado e Mouse](https://learn.microsoft.com/pt-br/windows/win32/inputdev/user-input)  
   
 [WM_KEYDOWN](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-keydown)  
-WM_KEYUP  
+[WM_KEYUP](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-keyup)  
 [WM_CHAR](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-char)  
 [WM_SYSKEYDOWN](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-syskeydown)  
-WM_SYSKEYUP  
-WM_MOUSEMOVE  
+[WM_SYSKEYUP](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-syskeyup)  
+[WM_MOUSEMOVE](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-mousemove)  
 [WM_RBUTTONDOWN](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-rbuttondown)  
-WM_LBUTTONUP  
+[WM_LBUTTONUP](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-lbuttonup)  
 [WM_LBUTTONDBLCLK](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-lbuttondblclk)  
 [WM_LBUTTONDOWN](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-lbuttondown)  
-WM_RBUTTONUP  
+[WM_RBUTTONUP](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-rbuttonup)  
 [WM_RBUTTONDBLCLK](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-rbuttondblclk)  
-WM_MOUSEWHEEL  
+[WM_MOUSEWHEEL](https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-mousewheel)  
   
-## Mensagens de Pintura (Painting Messages):  
+## [Mensagens de Pintura (Painting Messages)](https://learn.microsoft.com/pt-br/windows/win32/gdi/painting-and-drawing-messages)  
   
 [WM_PAINT](https://learn.microsoft.com/pt-br/windows/win32/gdi/wm-paint)  
-WM_ERASEBKGND  
+[WM_ERASEBKGND](https://learn.microsoft.com/pt-br/windows/win32/winmsg/wm-erasebkgnd)  
 
-## Mensagens de Controle de Janela:  
+## [Mensagens de Controle de Janela](https://learn.microsoft.com/pt-br/windows/win32/winmsg/window-messages)  
   
-WM_ENABLE  
-WM_SETTEXT  
-WM_GETTEXT  
-WM_CLOSE  
-WM_COMMAND  
+[WM_ENABLE](https://learn.microsoft.com/pt-br/windows/win32/winmsg/wm-enable)  
+[WM_SETTEXT](https://learn.microsoft.com/pt-br/windows/win32/winmsg/wm-settext)  
+[WM_GETTEXT](https://learn.microsoft.com/pt-br/windows/win32/winmsg/wm-gettext)  
+[WM_CLOSE](https://learn.microsoft.com/pt-br/windows/win32/winmsg/wm-close)  
+[WM_COMMAND](https://learn.microsoft.com/pt-br/windows/win32/menurc/wm-command)  
 
-# PE
+# [PE](https://learn.microsoft.com/pt-br/windows/win32/debug/pe-format)
+
 [File Headers](https://learn.microsoft.com/pt-br/windows/win32/debug/pe-format#file-headers)  
 
 
-# WinHTTP
+# [WinHTTP](https://learn.microsoft.com/pt-br/windows/win32/api/WinHTTP/)
+
 [WinHttpConnect](https://learn.microsoft.com/pt-br/windows/win32/api/WinHTTP/nf-WinHTTP-winhttpconnect)  
 [URL_COMPONENTS](https://learn.microsoft.com/pt-br/windows/win32/api/WinHTTP/ns-WinHTTP-url_components)  
