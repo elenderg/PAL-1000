@@ -12,6 +12,7 @@ Um texto de aviso é uma string.
 Uma questão é uma string.
 Um atalho de tecla é uma string.
 Um submenu é um menu.
+Uma pasta é uma string.
 
 Um botão é uma lista com
   Uma caixa arredondada e
@@ -41,6 +42,8 @@ A altura do botão do painel é uma altura igual a 32 pixels.
 A largura do botão do painel é 96 pixels. \ era 64. São os botões de diálogo, tais como "Sim", "Não", "Cancelar", etc.
 \ A cor do ambiente de trabalho é uma cor.
 O texto do campo é uma string.
+Os argumentos da linha de comando são uma string.
+O endereço do arquivo inicial é uma string.
 O menu atual é um menu.
 O processo atual é um processo.
 A aba atual é uma aba.
@@ -119,6 +122,84 @@ Rotina para que se inicialize a IDE:
   \Inicialize o compilador.
   Preencha as abas.
   Alterne para a primeira aba destas abas.
+  Abra o arquivo informado na linha de comando.
+
+Rotina para que se abra o arquivo informado na linha de comando:
+  Obtenha o endereço do arquivo inicial desde a linha de comando.
+  Se o endereço do arquivo inicial estiver em branco, retorne.
+  Limpe o erro do fluxo de entrada/saída.
+  Recolha a listagem desta aba atual para a raiz.
+  Abra a listagem desta aba atual usando o endereço do arquivo inicial.
+  Se o erro do fluxo de entrada/saída não estiver em branco,
+    Mostre na tela o erro do fluxo de entrada/saída;
+    Retorne.
+  Alterne uma aba para a listagem desta aba atual.
+  Mostre o painel de informações do ambiente de trabalho.
+  Desmanche a fila de eventos.
+
+Rotina para que se obtenha o endereço do arquivo inicial desde a linha de comando:
+  Atribua "" ao endereço do arquivo inicial.
+  Atribua "" aos argumentos da linha de comando.
+  Processe "kernel32.dll" "GetCommandLineA"
+    Retornando um endereço do caractere.
+  Converta o endereço do caractere para uma string denominada argumentos da linha de comando.
+  Lance um subtexto sobre os argumentos da linha de comando.
+  Se o caractere inicial deste subtexto for maior do que o caractere final deste subtexto, retorne.
+  Se o conteúdo deste caractere inicial deste subtexto for as aspas duplas,
+    Pule o nome do executável entre aspas usando o subtexto;
+    Obtenha o argumento da linha de comando usando o subtexto;
+    Retorne.
+  Pule o nome do executável sem aspas usando o subtexto.
+  Obtenha o argumento da linha de comando usando o subtexto.
+
+Rotina para que se pule o nome do executável entre aspas usando um subtexto:
+  Adicione 1 para o caractere inicial deste subtexto.
+  Itere.
+    Se o caractere inicial deste subtexto for maior do que o caractere final deste subtexto, retorne.
+    Se o conteúdo deste caractere inicial deste subtexto for as aspas duplas,
+      Adicione 1 para o caractere inicial deste subtexto;
+      Pare.
+    Adicione 1 para o caractere inicial deste subtexto.
+  Reitere.
+
+Rotina para que se pule o nome do executável sem aspas usando um subtexto:
+  Itere.
+    Se o caractere inicial deste subtexto for maior do que o caractere final deste subtexto, retorne.
+    Se o conteúdo deste caractere inicial deste subtexto for o caractere de espaço, pare.
+    Adicione 1 para o caractere inicial deste subtexto.
+  Reitere.
+
+Rotina para que se obtenha o argumento da linha de comando usando um subtexto:
+  Pule os espaços do argumento da linha de comando usando o subtexto.
+  Se o caractere inicial deste subtexto for maior do que o caractere final deste subtexto, retorne.
+  Se o conteúdo deste caractere inicial deste subtexto for as aspas duplas,
+    Obtenha o argumento da linha de comando entre aspas usando o subtexto;
+    Retorne.
+  Obtenha o argumento da linha de comando sem aspas usando o subtexto.
+
+Rotina para que se pule os espaços do argumento da linha de comando usando um subtexto:
+  Itere.
+    Se o caractere inicial deste subtexto for maior do que o caractere final deste subtexto, retorne.
+    Se o conteúdo deste caractere inicial deste subtexto não for o caractere de espaço, pare.
+    Adicione 1 para o caractere inicial deste subtexto.
+  Reitere.
+
+Rotina para que se obtenha o argumento da linha de comando entre aspas usando um subtexto:
+  Adicione 1 para o caractere inicial deste subtexto.
+  Itere.
+    Se o caractere inicial deste subtexto for maior do que o caractere final deste subtexto, retorne.
+    Se o conteúdo deste caractere inicial deste subtexto for as aspas duplas, retorne.
+    Acrescente o conteúdo deste caractere inicial deste subtexto para o endereço do arquivo inicial.
+    Adicione 1 para o caractere inicial deste subtexto.
+  Reitere.
+
+Rotina para que se obtenha o argumento da linha de comando sem aspas usando um subtexto:
+  Itere.
+    Se o caractere inicial deste subtexto for maior do que o caractere final deste subtexto, retorne.
+    Se o conteúdo deste caractere inicial deste subtexto for o caractere de espaço, retorne.
+    Acrescente o conteúdo deste caractere inicial deste subtexto para o endereço do arquivo inicial.
+    Adicione 1 para o caractere inicial deste subtexto.
+  Reitere.
 
 Rotina para que se inicialize o ambiente de trabalho:
   \Atribua 400 e 122 e 810 [era a cor cinza claríssimo] à cor do ambiente de trabalho.  \ Mudei pra ficar igual ao tom do Windows
@@ -1690,6 +1771,12 @@ Rotina para que se execute um comando:
   Se o rótulo deste comando for "abra o editor de texto",
     Abra o editor de texto;
     Retorne.
+  Se o rótulo deste comando for "ir para",
+    Navegue para uma pasta;
+    Retorne.
+  Se o rótulo deste comando for "navegar para",
+    Navegue para a pasta;
+    Retorne.
   Se o rótulo deste comando for "ajuste o recuo externo",
     Ajuste o recuo externo;
     Retorne.
@@ -2073,14 +2160,15 @@ Rotina para que se execute um comando (h):
 
 Rotina para que se execute um comando (i):
   Crie um submenu.
+  Se o modo do programa desta aba atual for "explorador de arquivos",
+    Adicione "Ir para" e "ir para" para o submenu.
   Se o modo do programa desta aba atual for "editor de texto",
     Adicione "Imprimir..." e "P" e "efetue a impressão" para o submenu.
   Se o modo do programa desta aba atual for "sumário",
     Adicione "Imprimir..." e "P" e "efetue a impressão" para o submenu.
   Se o modo do programa desta aba atual for "editor de documentos",
     Adicione "Imprimir..." e "P" e "efetue a impressão" para o submenu.
-  Se o modo do programa desta aba atual for "explorador de arquivos",
-    Adicione "Nada por aqui" e "exiba a versão do programa no painel de informações" para o submenu.
+
   Execute o comando usando o submenu.
 
 Rotina para que se execute um comando (j):
@@ -2161,6 +2249,8 @@ Rotina para que se execute um comando (m):
 
 Rotina para que se execute um comando (n):
   Crie um submenu.
+  Se o modo do programa desta aba atual for "explorador de arquivos",
+    Adicione "Navegar para" e "navegar para" para o submenu.
   Se o modo do programa desta aba atual for "explorador de arquivos",
     Adicione "Nova Pasta..." e "Crie a nova pasta" para o submenu.
   Se o modo do programa desta aba atual for "explorador de arquivos",
@@ -2953,6 +3043,40 @@ Rotina para que se abra o item:
     Abra o editor de documentos;
     Retorne.
   Avise.
+
+Rotina para que se ajuste o caminho da pasta usando uma string:
+  Se a string estiver em branco, retorne.
+  Remova aspas externas desta string.
+  Se a string estiver em branco, retorne.
+  Se o conteúdo deste caractere final desta string for a barra invertida, retorne.
+  Acrescente a barra invertida para a string.
+
+Rotina para que se remova aspas externas duma string:
+  Se a string estiver em branco, retorne.
+  Se o conteúdo deste caractere inicial desta string não for as aspas duplas, retorne.
+  Se o conteúdo deste caractere final desta string não for as aspas duplas, retorne.
+  Remova as aspas dessa string.
+
+Rotina para que se abra o caminho na aba atual usando uma string:
+  Se a string estiver em branco, retorne.
+  Atribua "" ao erro do fluxo de entrada/saída.
+  Recolha a listagem desta aba atual para a raiz.
+  Abra a listagem desta aba atual usando a string.
+  Se o erro do fluxo de entrada/saída não estiver em branco,
+    Mostre na tela o erro do fluxo de entrada/saída;
+    Retorne.
+  Alterne uma aba para a listagem desta aba atual.
+  Mostre o painel de informações do ambiente de trabalho.
+  Desmanche a fila de eventos.
+Rotina para que se navegue para uma pasta:
+  Se o modo do programa desta aba atual não for "explorador de arquivos",
+    Avise o usuário;
+    Retorne.
+  Pergunte uma questão com "Digite o caminho da pasta:".
+  Se o texto do campo estiver em branco, retorne.
+  Ajuste o caminho da pasta usando o texto do campo.
+  Se o texto do campo estiver em branco, retorne.
+  Abra o caminho na aba atual usando o texto do campo.
 
 Rotina para que se abra o editor de documentos:
   Abra o sumário.

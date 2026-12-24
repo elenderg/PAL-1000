@@ -1,5 +1,41 @@
 \ copyright © 2006, 2025 a sociedade osmosiana - o explorador de arquivos
 
+Um ShellLinkA é um ponteiro para um objeto ShellLinkA.
+Um objeto ShellLinkA é uma estrutura com
+  um ShellLinkA VTable denominado VTable.
+Um ShellLinkA VTable é um ponteiro para um conjunto de ShellLinkA VTable.
+
+Um conjunto de ShellLinkA VTable é uma estrutura com
+  Um ponteiro denominado QueryInterface,
+  Um ponteiro denominado AddRef,
+  Um ponteiro denominado Release,
+  Um ponteiro denominado GetPath.
+
+Um PersistFile é um ponteiro para um objeto PersistFile.
+Um objeto PersistFile é uma estrutura com
+  um PersistFile VTable denominado VTable.
+Um PersistFile VTable é um ponteiro para um conjunto de PersistFile VTable.
+
+Um conjunto de PersistFile VTable é uma estrutura com
+  Um ponteiro denominado QueryInterface,
+  Um ponteiro denominado AddRef,
+  Um ponteiro denominado Release,
+  Um ponteiro denominado GetClassID,
+  Um ponteiro denominado IsDirty,
+  Um ponteiro denominado Load.
+
+O caminho do link é uma string.
+O destino do link é uma string.
+O buffer do destino do link é uma string.
+O comprimento do destino do link é um número.
+O statusCOM do link é um número.
+O atributo do destino do link é um número.
+O atributo de destino do endereço é uma string.
+O link é um ShellLinkA.
+O arquivoPersistFile é um PersistFile.
+O COMinicializado é um sinalizador.
+O linkCriado é um sinalizador.
+O arquivoPersistFileCriado é um sinalizador.
 Uma contagem atual é uma contagem.
 Uma contagem total de itens é uma contagem.
 Um endereço completo link é um conjunto de texto.
@@ -30,7 +66,7 @@ Uma listagem é uma lista com
   Um sinalizador de seleção,
   Um sinalizador de seleção anterior,
   Uns elementos,
-  Um código-fonte, ou
+  Um código-fonte,
   Um documento e 
   Uma página (referência).
 
@@ -233,8 +269,17 @@ Rotina para que se classifique uns elementos por categoria:
   Reitere.
 
 Rotina para que se abra uma listagem (arquivo):
+  Se a extensão desta listagem for ".lnk",
+    Abra a listagem (atalho);
+    Retorne.
   Leia o endereço completo desta listagem para um trecho.
   Se o erro do fluxo de entrada/saída não estiver em branco, retorne.
+  Se a extensão desta listagem for ".md",
+    Abra a listagem usando o trecho (arquivo de texto);
+    Retorne.
+  Se a extensão desta listagem for ".txt",
+    Abra a listagem usando o trecho (arquivo de texto);
+    Retorne.
   Se o trecho for documento-format,
     Abra a listagem usando o trecho (documento);
     Retorne.
@@ -243,12 +288,127 @@ Rotina para que se abra uma listagem (arquivo):
     Retorne.
   \Se o trecho estiver no formato binário,
   Abra a listagem usando o trecho (arquivo binário). \ Retorne.
-  \ AQUI QUE PÕE A ROTINA PARA ABRIR OS ATALHOS
-  \Se o trecho estiver no formato de atalho,
-    \Use o trecho para navegar até o endereço completo desta listagem.
 
-\Rotina para que se use um trecho para navegar até um endereço completo:
-  \Processe o trecho com "algumaFuncao" "alguma.dll" com os argumentos.
+Rotina para que se abra uma listagem (atalho):
+  Atribua o endereço completo desta listagem ao caminho do link.
+  Obtenha o destino do link.
+  Se o erro do fluxo de entrada/saída não estiver em branco, retorne.
+  Ajuste o destino do link se for uma pasta.
+  Abra o caminho na aba atual usando o destino do link.
+
+Rotina para que se ajuste o destino do link se for uma pasta:
+  Se o destino do link estiver em branco, retorne.
+  Se o conteúdo deste caractere final deste destino do link for a barra invertida, retorne.
+  Atribua o destino do link ao atributo de destino do endereço.
+  Anexe o caractere NULL após o atributo de destino do endereço.
+  Processe "kernel32.dll" "GetFileAttributesA" com
+      O caractere inicial deste atributo de destino do endereço [lpFileName]
+    Retornando
+      o atributo do destino do link.
+  Se o atributo do destino do link for menor do que 0, retorne.
+  Conjuncione logicamente o atributo do destino do link com 16 [FILE_ATTRIBUTE_DIRECTORY].
+  Se o atributo do destino do link for 0, retorne.
+  Acrescente a barra invertida para o destino do link.
+
+Rotina para que se obtenha o destino do link:
+  Atribua "" ao destino do link.
+  Atribua "" ao erro do fluxo de entrada/saída.
+  Atribua nil ao link.
+  Atribua nil ao arquivoPersistFile.
+  Desligue o COMinicializado.
+  Desligue o linkCriado.
+  Desligue o arquivoPersistFileCriado.
+  Processe "ole32.dll" "CoInitializeEx" com
+      0 [pvReserved] e
+      2 [dwCoInit = COINIT_APARTMENTTHREADED]
+    Retornando
+      o statusCOM do link.
+  Se o statusCOM do link for menor do que 0,
+    Atribua "CoInitializeEx falhou: " junto com o statusCOM do link ao erro do fluxo de entrada/saída;
+    Retorne.
+  Ligue o COMinicializado.
+  Converta "{00021401-0000-0000-C000-000000000046}" [CLSID_ShellLink] para um CLSID.
+  Converta "{000214EE-0000-0000-C000-000000000046}" [IID_IShellLinkA] para um IID.
+  Processe "ole32.dll" "CoCreateInstance" com
+      O endereçamento deste CLSID [rclsid] e
+      0 [pUnkOuter = NULL] e
+      1 [dwClsContext = CLSCTX_INPROC_SERVER] e
+      O endereçamento deste IID [riid] e
+      O endereçamento deste link [ppv]
+    Retornando
+      o statusCOM do link.
+  Se o statusCOM do link for menor do que 0,
+    Atribua "CoCreateInstance falhou: " junto com o statusCOM do link ao erro do fluxo de entrada/saída;
+    Solte os objetos COM do link;
+    Retorne.
+  Ligue o linkCriado.
+  Obtenha o arquivoPersistFile.
+  Se o statusCOM do link for menor do que 0,
+    Atribua "QueryInterface(IPersistFile) falhou: " junto com o statusCOM do link ao erro do fluxo de entrada/saída;
+    Solte os objetos COM do link;
+    Retorne.
+  Ligue o arquivoPersistFileCriado.
+  Converta o caminho do link para uma string de caracteres amplos e anexe o caractere NULL nela.
+  Processe o Load desta VTable deste arquivoPersistFile com
+      O arquivoPersistFile e
+      O caractere inicial desta string de caracteres amplos [pszFileName] e
+      0 [dwMode = STGM_READ]
+    Retornando
+      o statusCOM do link.
+  Se o statusCOM do link for menor do que 0,
+    Atribua "IPersistFile::Load falhou: " junto com o statusCOM do link ao erro do fluxo de entrada/saída;
+    Solte os objetos COM do link;
+    Retorne.
+  Preencha o buffer do destino do link com o caractere NULL usando 260.
+  Processe o GetPath desta VTable deste link com
+      O link e
+      O caractere inicial deste buffer do destino do link [pszFile] e
+      260 [cch = MAX_PATH] e
+      0 [pfd = NULL] e
+      0 [fFlags]
+    Retornando
+      o statusCOM do link.
+  Se o statusCOM do link for menor do que 0,
+    Atribua "IShellLinkA::GetPath falhou: " junto com o statusCOM do link ao erro do fluxo de entrada/saída;
+    Solte os objetos COM do link;
+    Retorne.
+  Se o statusCOM do link for igual a 1,
+    Atribua "O atalho não fornece um caminho." ao erro do fluxo de entrada/saída;
+    Solte os objetos COM do link;
+    Retorne.
+  Processe "kernel32.dll" "lstrlenA" com
+      O caractere inicial deste buffer do destino do link [lpString]
+    Retornando
+      o comprimento do destino do link.
+  Se o comprimento do destino do link for igual a 0,
+    Atribua "O atalho não fornece um caminho." ao erro do fluxo de entrada/saída;
+    Solte os objetos COM do link;
+    Retorne.
+  Atribua o caractere inicial deste buffer do destino do link mais o comprimento do destino do link menos 1 ao caractere final deste buffer do destino do link.
+  Atribua o buffer do destino do link ao destino do link.
+  Solte os objetos COM do link.
+
+Rotina para que se solte os objetos COM do link:
+  Se o arquivoPersistFileCriado estiver ativo,
+    Processe o Release desta VTable deste arquivoPersistFile com o arquivoPersistFile retornando o statusCOM do link;
+    Atribua nil ao arquivoPersistFile;
+    Desligue o arquivoPersistFileCriado.
+  Se o linkCriado estiver ativo,
+    Processe o Release desta VTable deste link com o link retornando o statusCOM do link;
+    Atribua nil ao link;
+    Desligue o linkCriado.
+  Se o COMinicializado estiver ativo,
+    Processe "ole32.dll" "CoUninitialize";
+    Desligue o COMinicializado.
+
+Rotina para que se obtenha o arquivoPersistFile:
+  Converta "{0000010B-0000-0000-C000-000000000046}" [IID_IPersistFile] para um IID.
+  Processe o QueryInterface desta VTable deste link com
+      O link e
+      O endereçamento deste IID [riid] e
+      O endereçamento deste arquivoPersistFile [ppvObject]
+    Retornando
+      o statusCOM do link.
 
 Rotina para que se abra uma listagem usando um trecho (documento):
   Crie o documento desta listagem usando o trecho.
@@ -1218,6 +1378,9 @@ Rotina para que se abra uma listagem usando um endereço completo:
   Encontre um elemento usando os elementos desta listagem e o designador.
   Se o elemento for inexistente,
     Atribua "arquivo ou pasta inexistente" ao erro do fluxo de entrada/saída;
+    Retorne.
+  Se a extensão deste elemento for ".lnk",
+    Abra o elemento;
     Retorne.
   Abra o elemento.
   Focalize no elemento na listagem.
