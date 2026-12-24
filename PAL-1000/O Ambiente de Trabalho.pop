@@ -5,6 +5,7 @@ Uma proporção predefinida é um proporção.
 Uma string predefinida é um string.
 Uma caixa de exibição é uma caixa.
 Uma aba disponível é uma aba.
+Uma aba de procura é uma aba.
 Um rótulo é uma string.
 Um menu é uma lista com uns comandos.
 Um modo do programa é uma string.
@@ -13,6 +14,8 @@ Uma questão é uma string.
 Um atalho de tecla é uma string.
 Um submenu é um menu.
 Uma pasta é uma string.
+Um atalho é um evento.
+Um caminho é uma string.
 
 Um botão é uma lista com
   Uma caixa arredondada e
@@ -44,6 +47,9 @@ A largura do botão do painel é 96 pixels. \ era 64. São os botões de diálogo, ta
 O texto do campo é uma string.
 Os argumentos da linha de comando são uma string.
 O endereço do arquivo inicial é uma string.
+O atributo do caminho informado é um número.
+O caminho dos atributos é uma string.
+Um caminho informado é uma string.
 O menu atual é um menu.
 O processo atual é um processo.
 A aba atual é uma aba.
@@ -362,6 +368,30 @@ Rotina para que se execute um evento:
     Retorne.
 
 Rotina para que se execute um evento (pressionamento de tecla):
+  Se o evento for um atalho para abrir em aba livre,
+    Abra a seleção em aba livre;
+    Retorne.
+  Se o evento for o atalho para abrir na próxima aba,
+    Abra a seleção na próxima aba;
+    Retorne.
+  Se o evento for o atalho para abrir um caminho,
+    Abra o caminho;
+    Retorne.
+  Se o evento for o atalho para criar uma pasta,
+    Crie a nova pasta;
+    Retorne.
+  Se o evento for o atalho para navegar para,
+    Navegue para a pasta;
+    Retorne.
+  Se o evento for o atalho para copiar endereços,
+    Copie os endereços selecionados usando a listagem desta aba atual;
+    Retorne.
+  Se o evento for o atalho para copiar nomes,
+    Copie os nomes selecionados usando a listagem desta aba atual;
+    Retorne.
+  Se o evento for o atalho para copiar o caminho da pasta,
+    Copie o caminho da pasta usando a listagem desta aba atual;
+    Retorne.
   Se o evento for algum atalho de tecla,
     Execute o evento (pressionamento de tecla - atalho de tecla);
     Retorne.
@@ -1143,6 +1173,86 @@ Rotina para que se determine se um evento é ctrl-tab:
   Se o sinalizador de tecla Ctrl deste evento não estiver ativo, diga não.
   Diga sim.
 
+Função para que se determine se um evento é um atalho para abrir em aba livre:
+  Se o evento for inexistente, diga não.
+  Se a categoria deste evento não for "pressionamento de tecla", diga não.
+  Se o modo do programa desta aba atual não for "explorador de arquivos", diga não.
+  Se a tecla deste evento não for a tecla N/n, diga não.
+  Se o sinalizador de tecla Ctrl deste evento não estiver ativo, diga não.
+  Se o sinalizador de tecla Shift deste evento não estiver ativo, diga não.
+  Se o sinalizador de tecla Alt deste evento estiver ativo, diga não.
+  Diga sim.
+
+Função para que se determine se um evento é um atalho para abrir na próxima aba:
+  Se o evento for inexistente, diga não.
+  Se a categoria deste evento não for "pressionamento de tecla", diga não.
+  Se o modo do programa desta aba atual não for "explorador de arquivos", diga não.
+  Se a tecla deste evento não for a tecla Enter, diga não.
+  Se o sinalizador de tecla Ctrl deste evento não estiver ativo, diga não.
+  Se o sinalizador de tecla Shift deste evento estiver ativo, diga não.
+  Se o sinalizador de tecla Alt deste evento estiver ativo, diga não.
+  Diga sim.
+
+Função para que se determine se um evento é um atalho para abrir um caminho:
+  Se o evento for inexistente, diga não.
+  Se a categoria deste evento não for "pressionamento de tecla", diga não.
+  Se o modo do programa desta aba atual não for "explorador de arquivos", diga não.
+  Se a tecla deste evento não for a tecla O/o, diga não.
+  Se o sinalizador de tecla Ctrl deste evento não estiver ativo, diga não.
+  Se o sinalizador de tecla Shift deste evento não estiver ativo, diga não.
+  Se o sinalizador de tecla Alt deste evento estiver ativo, diga não.
+  Diga sim.
+
+Função para que se determine se um evento é um atalho para criar uma pasta:
+  Se o evento for inexistente, diga não.
+  Se a categoria deste evento não for "pressionamento de tecla", diga não.
+  Se o modo do programa desta aba atual não for "explorador de arquivos", diga não.
+  Se a tecla deste evento não for a tecla N/n, diga não.
+  Se o sinalizador de tecla Ctrl deste evento não estiver ativo, diga não.
+  Se o sinalizador de tecla Shift deste evento estiver ativo, diga não.
+  Se o sinalizador de tecla Alt deste evento estiver ativo, diga não.
+  Diga sim.
+
+Função para que se determine se um evento é um atalho para navegar para:
+  Se o evento for inexistente, diga não.
+  Se a categoria deste evento não for "pressionamento de tecla", diga não.
+  Se o modo do programa desta aba atual não for "explorador de arquivos", diga não.
+  Se a tecla deste evento não for a tecla I/i, diga não.
+  Se o sinalizador de tecla Ctrl deste evento não estiver ativo, diga não.
+  Se o sinalizador de tecla Shift deste evento estiver ativo, diga não.
+  Se o sinalizador de tecla Alt deste evento estiver ativo, diga não.
+  Diga sim.
+
+Função para que se determine se um evento é um atalho para copiar endereços:
+  Se o evento for inexistente, diga não.
+  Se a categoria deste evento não for "pressionamento de tecla", diga não.
+  Se o modo do programa desta aba atual não for "explorador de arquivos", diga não.
+  Se a tecla deste evento não for a tecla C/c, diga não.
+  Se o sinalizador de tecla Ctrl deste evento não estiver ativo, diga não.
+  Se o sinalizador de tecla Shift deste evento não estiver ativo, diga não.
+  Se o sinalizador de tecla Alt deste evento estiver ativo, diga não.
+  Diga sim.
+
+Função para que se determine se um evento é um atalho para copiar nomes:
+  Se o evento for inexistente, diga não.
+  Se a categoria deste evento não for "pressionamento de tecla", diga não.
+  Se o modo do programa desta aba atual não for "explorador de arquivos", diga não.
+  Se a tecla deste evento não for a tecla C/c, diga não.
+  Se o sinalizador de tecla Ctrl deste evento não estiver ativo, diga não.
+  Se o sinalizador de tecla Alt deste evento não estiver ativo, diga não.
+  Se o sinalizador de tecla Shift deste evento estiver ativo, diga não.
+  Diga sim.
+
+Função para que se determine se um evento é um atalho para copiar o caminho da pasta:
+  Se o evento for inexistente, diga não.
+  Se a categoria deste evento não for "pressionamento de tecla", diga não.
+  Se o modo do programa desta aba atual não for "explorador de arquivos", diga não.
+  Se a tecla deste evento não for a tecla C/c, diga não.
+  Se o sinalizador de tecla Ctrl deste evento estiver ativo, diga não.
+  Se o sinalizador de tecla Alt deste evento não estiver ativo, diga não.
+  Se o sinalizador de tecla Shift deste evento não estiver ativo, diga não.
+  Diga sim.
+
 Rotina para que se determine se uma listagem deveria ser somente leitura:
   Se a listagem for inexistente, diga não.
   Se a categoria desta listagem não for "ficheiro", diga não.
@@ -1330,11 +1440,22 @@ Rotina para que se encontre um endereço da pasta para ser compilada:
   Atribua o endereço da pasta desta listagem desta aba atual ao endereço da pasta.
 
 Rotina para que se encontre um aba disponível começando com uma aba:
-  Preserve a aba.
+  Se a aba for inexistente,
+    Atribua a primeira aba destas abas à aba.
+  Atribua a aba para uma aba de procura.
+  Atribua 0 para uma contagem.
   Itere.
-    Se a aba for inexistente, pare.
+    Adicione 1 para a contagem.
+    Se a contagem for maior do que a contagem destas abas,
+      Esvazie a aba;
+      Pare.
     Se a aba estiver disponível, pare.
     Atribua a próxima aba desta aba à aba.
+    Se a aba for inexistente,
+      Atribua a primeira aba destas abas à aba.
+    Se a aba for a aba de procura,
+      Esvazie a aba;
+      Pare.
   Reitere.
   Atribua a aba ao aba disponível.
 
@@ -1765,6 +1886,27 @@ Rotina para que se execute um comando:
   Se o rótulo deste comando for "abra o item",
     Abra o item;
     Retorne.
+  Se o rótulo deste comando for "abra o caminho",
+    Abra um caminho;
+    Retorne.
+  Se o rótulo deste comando for "abra na próxima aba",
+    Abra a seleção na próxima aba;
+    Retorne.
+  Se o rótulo deste comando for "abra em aba livre",
+    Abra a seleção em aba livre;
+    Retorne.
+  Se o rótulo deste comando for "exclua os itens selecionados",
+    Exclua os itens selecionados;
+    Retorne.
+  Se o rótulo deste comando for "copie o caminho da pasta",
+    Copie o caminho da pasta usando a listagem desta aba atual;
+    Retorne.
+  Se o rótulo deste comando for "copie os endereços selecionados",
+    Copie os endereços selecionados usando a listagem desta aba atual;
+    Retorne.
+  Se o rótulo deste comando for "copie os nomes selecionados",
+    Copie os nomes selecionados usando a listagem desta aba atual;
+    Retorne.
   Se o rótulo deste comando for "abra o visualizador hexadecimal",
     Abra o visualizador hexadecimal;
     Retorne.
@@ -1917,7 +2059,13 @@ Rotina para que se execute um comando (a):
   Se o modo do programa desta aba atual for "editor de documentos",
     Adicione "Achar novamente" e "N" e "encontrar próximo termo" para o submenu.
   Se o modo do programa desta aba atual for "explorador de arquivos",
-    Adicione "Abrir" e "A" e "abra o item" para o submenu.
+    Adicione "Abrir selecionados (até 10)" e "A" e "abra o item" para o submenu.
+  Se o modo do programa desta aba atual for "explorador de arquivos",
+    Adicione "Abrir caminho..." e "Ctrl+Shift+O" e "abra o caminho" para o submenu.
+  Se o modo do programa desta aba atual for "explorador de arquivos",
+    Adicione "Abrir na próxima aba" e "Ctrl+Enter" e "abra na próxima aba" para o submenu.
+  Se o modo do programa desta aba atual for "explorador de arquivos",
+    Adicione "Abrir em aba livre" e "Ctrl+Shift+N" e "abra em aba livre" para o submenu.
   Se o modo do programa desta aba atual for "sumário",
     Adicione "Abrir" e "A" e "abra o item" para o submenu.
   Se o modo do programa desta aba atual for "explorador de arquivos",
@@ -1975,6 +2123,12 @@ Rotina para que se execute um comando (borda...):
 
 Rotina para que se execute um comando (c):
   Crie um submenu.
+  Se o modo do programa desta aba atual for "explorador de arquivos",
+    Adicione "Copiar caminho da pasta" e "Alt+Shift+C" e "copie o caminho da pasta" para o submenu.
+  Se o modo do programa desta aba atual for "explorador de arquivos",
+    Adicione "Copiar endereço da seleção" e "Ctrl+Shift+C" e "copie os endereços selecionados" para o submenu.
+  Se o modo do programa desta aba atual for "explorador de arquivos",
+    Adicione "Copiar nomes selecionados" e "Ctrl+Alt+C" e "copie os nomes selecionados" para o submenu.
   Se o modo do programa desta aba atual for "editor de documentos",
     Adicione "Cor da Canetinha..." e "canetinha..." para o submenu.
   Se o modo do programa desta aba atual for "editor de documentos",
@@ -2055,6 +2209,8 @@ Rotina para que se execute um comando (d):
 
 Rotina para que se execute um comando (e):
   Crie um submenu.
+  Se o modo do programa desta aba atual for "explorador de arquivos",
+    Adicione "Excluir itens selecionados" e "Del" e "exclua os itens selecionados" para o submenu.
   Adicione "Encerrar o programa" e "F" e "efetue a saída" para o submenu.
   Se o modo do programa desta aba atual for "editor de texto",
     Adicione "Encontrar uma palavra" e "E" e "encontrar termo" para o submenu.
@@ -2161,7 +2317,7 @@ Rotina para que se execute um comando (h):
 Rotina para que se execute um comando (i):
   Crie um submenu.
   Se o modo do programa desta aba atual for "explorador de arquivos",
-    Adicione "Ir para" e "ir para" para o submenu.
+    Adicione "Ir para..." e "ir para" para o submenu.
   Se o modo do programa desta aba atual for "editor de texto",
     Adicione "Imprimir..." e "P" e "efetue a impressão" para o submenu.
   Se o modo do programa desta aba atual for "sumário",
@@ -2250,9 +2406,9 @@ Rotina para que se execute um comando (m):
 Rotina para que se execute um comando (n):
   Crie um submenu.
   Se o modo do programa desta aba atual for "explorador de arquivos",
-    Adicione "Navegar para" e "navegar para" para o submenu.
+    Adicione "Navegar para..." e "Ctrl+I" e "navegar para" para o submenu.
   Se o modo do programa desta aba atual for "explorador de arquivos",
-    Adicione "Nova Pasta..." e "Crie a nova pasta" para o submenu.
+    Adicione "Nova pasta..." e "Ctrl+N" e "Crie a nova pasta" para o submenu.
   Se o modo do programa desta aba atual for "explorador de arquivos",
     Adicione "Novo Documento..." e "Crie o novo documento" para o submenu.
   Se o modo do programa desta aba atual for "editor de documentos",
@@ -3005,6 +3161,12 @@ Rotina para que se execute inverta horizontalmente:
     Retorne.
   Avise.
 
+Rotina para que se exclua os itens selecionados:
+  Se o modo do programa desta aba atual não for "explorador de arquivos",
+    Avise o usuário;
+    Retorne.
+  Execute um evento usando a listagem desta aba atual (pressionamento de tecla - tecla Delete).
+
 Rotina para que se crie a nova pasta:
   Se o modo do programa desta aba atual for "explorador de arquivos",
     Crie a nova pasta usando a listagem desta aba atual;
@@ -3068,6 +3230,74 @@ Rotina para que se abra o caminho na aba atual usando uma string:
   Alterne uma aba para a listagem desta aba atual.
   Mostre o painel de informações do ambiente de trabalho.
   Desmanche a fila de eventos.
+
+Rotina para que se abra um caminho:
+  Se o modo do programa desta aba atual não for "explorador de arquivos",
+    Avise o usuário;
+    Retorne.
+  Pergunte uma questão com "Digite o caminho do arquivo, atalho ou pasta:".
+  Se o texto do campo estiver em branco, retorne.
+  Atribua o texto do campo a um caminho informado.
+  Remova aspas externas deste caminho informado.
+  Se o caminho informado estiver em branco, retorne.
+  Atribua o caminho informado ao caminho dos atributos.
+  Anexe o caractere NULL após o caminho dos atributos.
+  Processe "kernel32.dll" "GetFileAttributesA" com
+      O caractere inicial deste caminho dos atributos [lpFileName]
+    Retornando
+      o atributo do caminho informado.
+  Se o atributo do caminho informado for maior do que ou igual a 0,
+    Conjuncione logicamente o atributo do caminho informado com 16 [FILE_ATTRIBUTE_DIRECTORY].
+  Se o atributo do caminho informado for maior do que 0,
+    Ajuste o caminho da pasta usando o caminho informado.
+  Abra o caminho na aba atual usando o caminho informado.
+
+Rotina para que se abra um caminho em uma aba usando uma aba disponível e uma string:
+  Se a aba for inexistente, retorne.
+  Se a string estiver em branco, retorne.
+  Alterne para a aba.
+  Abra o caminho na aba atual usando a string.
+
+Rotina para que se abra a seleção na próxima aba:
+  Se o modo do programa desta aba atual não for "explorador de arquivos",
+    Avise o usuário;
+    Retorne.
+  Atribua o primeiro elemento selecionado desta listagem desta aba atual para um elemento.
+  Se o elemento for inexistente,
+    Mostre na tela "Selecione um arquivo, atalho ou pasta para abrir.";
+    Retorne.
+  Atribua o endereço completo deste elemento a um caminho informado.
+  Atribua a próxima aba desta aba atual a uma aba disponível.
+  Se a aba disponível for inexistente,
+    Atribua a primeira aba destas abas à aba disponível.
+  Se a aba disponível for inexistente,
+    Mostre na tela "Não há outra aba disponível.";
+    Retorne.
+  Se a aba disponível não estiver disponível,
+    Mostre na tela "A próxima aba está ocupada. Use Abrir em aba livre para não substituir o item aberto.";
+    Retorne.
+  Abra um caminho em uma aba usando a aba disponível e o caminho informado.
+
+Rotina para que se abra a seleção em aba livre:
+  Se o modo do programa desta aba atual não for "explorador de arquivos",
+    Avise o usuário;
+    Retorne.
+  Atribua o primeiro elemento selecionado desta listagem desta aba atual para um elemento.
+  Se o elemento for inexistente,
+    Mostre na tela "Selecione um arquivo, atalho ou pasta para abrir.";
+    Retorne.
+  Atribua o endereço completo deste elemento a um caminho informado.
+  Encontre uma aba disponível começando com a próxima aba desta aba atual.
+  Se a aba disponível for inexistente,
+    Encontre a aba disponível começando com a primeira aba destas abas.
+  Se a aba disponível for inexistente,
+    Mostre na tela "Não há uma aba livre para abrir o item.";
+    Retorne.
+  Se a aba disponível for a aba atual,
+    Mostre na tela "Não há outra aba livre para abrir o item.";
+    Retorne.
+  Abra um caminho em uma aba usando a aba disponível e o caminho informado.
+
 Rotina para que se navegue para uma pasta:
   Se o modo do programa desta aba atual não for "explorador de arquivos",
     Avise o usuário;

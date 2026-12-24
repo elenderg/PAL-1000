@@ -31,6 +31,10 @@ O comprimento do destino do link é um número.
 O statusCOM do link é um número.
 O atributo do destino do link é um número.
 O atributo de destino do endereço é uma string.
+A string copiada é uma string.
+A string pesquisada é uma string.
+A string comparada é uma string.
+Uma contagem de itens copiados é uma contagem.
 O link é um ShellLinkA.
 O arquivoPersistFile é um PersistFile.
 O COMinicializado é um sinalizador.
@@ -547,6 +551,27 @@ Rotina para que se execute um evento usando uma listagem (pressionamento de tecl
   Se a tecla deste evento for a seta pra cima,
     Execute o evento usando a listagem (pressionamento de tecla - seta pra cima);
     Retorne.
+  Se o evento foi alterado, retorne.
+  Se o byte deste evento não for imprimível, retorne.
+  Execute o evento usando a listagem (pressionamento de tecla - caractere digitado).
+
+Rotina para que se execute um evento usando uma listagem (pressionamento de tecla - caractere digitado):
+  Se a listagem estiver vazia, retorne.
+  Atribua "" à string pesquisada.
+  Atribua o byte deste evento para um byte.
+  Atribua o byte para a string pesquisada.
+  Lowercase a string pesquisada.
+  Atribua o primeiro elemento desta listagem para um elemento.
+  Itere.
+    Se o elemento for inexistente, retorne.
+    Atribua o designador deste elemento para a string comparada.
+    Lowercase a string comparada.
+    Se o conteúdo deste caractere inicial desta string comparada for o conteúdo deste caractere inicial desta string pesquisada,
+      Focalize no elemento na listagem;
+      Mostre o painel de informações do ambiente de trabalho;
+      Retorne.
+    Atribua o próximo elemento deste elemento para um segundo elemento.
+  Reitere.
 
 Rotina para que se execute um evento usando uma listagem (pressionamento de tecla - tecla backspace):
   Execute o evento usando a listagem (pressionamento de tecla - tecla Delete).
@@ -929,6 +954,59 @@ Rotina para que se obtenha uns links do endereço completo selecionado usando uma
     Crie um endereço completo link usando o endereço completo deste elemento.
     Acrescente o endereço completo link para o links do endereço completo selecionado.
   Reitere.
+
+Rotina para que se copie o caminho da pasta usando uma listagem:
+  Se a listagem for inexistente, retorne.
+  Se o endereço completo desta listagem estiver em branco,
+    Mostre na tela "A listagem atual não tem um caminho de pasta para copiar.";
+    Retorne.
+  Atribua o endereço completo desta listagem à string copiada.
+  Atribua a string copiada sobre a área de transferência do Windows.
+  Mostre no painel de informações "Caminho da pasta copiado.".
+
+Rotina para que se copie os endereços selecionados usando uma listagem:
+  Se a listagem for inexistente, retorne.
+  Se nada estiver selecionado na listagem,
+    Mostre na tela "Selecione um ou mais itens para copiar os endereços.";
+    Retorne.
+  Atribua "" à string copiada.
+  Atribua 0 a uma contagem de itens copiados.
+  Itere.
+    Obtenha um elemento desde os elementos desta listagem.
+    Se o elemento for inexistente, pare.
+    Se o elemento estiver selecionado,
+      Acrescente um endereço do elemento à string copiada usando o elemento e a contagem de itens copiados.
+  Reitere.
+  Atribua a string copiada sobre a área de transferência do Windows.
+  Mostre no painel de informações "Endereços copiados.".
+
+Rotina para que se acrescente um endereço do elemento para uma string copiada usando um elemento e uma contagem de itens copiados:
+  Se a contagem de itens copiados for maior do que 0,
+    Acrescente o texto CRLF para a string copiada.
+  Acrescente o endereço completo deste elemento para a string copiada.
+  Adicione 1 para a contagem de itens copiados.
+
+Rotina para que se copie os nomes selecionados usando uma listagem:
+  Se a listagem for inexistente, retorne.
+  Se nada estiver selecionado na listagem,
+    Mostre na tela "Selecione um ou mais itens para copiar os nomes.";
+    Retorne.
+  Atribua "" à string copiada.
+  Atribua 0 a uma contagem de itens copiados.
+  Itere.
+    Obtenha um elemento desde os elementos desta listagem.
+    Se o elemento for inexistente, pare.
+    Se o elemento estiver selecionado,
+      Acrescente o nome do elemento à string copiada usando o elemento e a contagem de itens copiados.
+  Reitere.
+  Atribua a string copiada sobre a área de transferência do Windows.
+  Mostre no painel de informações "Nomes copiados.".
+
+Rotina para que se acrescente o nome do elemento para uma string copiada usando um elemento e uma contagem de itens copiados:
+  Se a contagem de itens copiados for maior do que 0,
+    Acrescente o texto CRLF para a string copiada.
+  Acrescente o designador deste elemento para a string copiada.
+  Adicione 1 para a contagem de itens copiados.
 
 Rotina para que se efetue cópias usando uma listagem:
   Se a listagem estiver [na] raiz,
