@@ -171,6 +171,7 @@ Uma unidade semântica é uma lista com
 
 Um cabeçalho compactado é uma representação interna da rotina.
 Uma string de erro é uma string.
+A string de erro é uma string de erro.
 Um parte da cifra binária é um subtexto.
 Um apelido é um nome.
 
@@ -388,9 +389,9 @@ O compilador é uma estrutura com
   Um sinalizador de erros,
   Um mensagem de erro,
   Um endereço do arquivo atual,
-  Um número da linha de erro,
+  Um número denominado número da linha de erro,
   Uma contagem de nomes,
-  Um trecho exe,
+  Um trecho denominado trecho exe,
   Um trecho de listagem.
 
 O catálogo de variáveis globais é um catálogo.
@@ -411,7 +412,7 @@ O endereço do cabeçalho usado atualmente é um endereço.
 O endereço do nome usado atualmente é um endereço.
 O rotina utilizada atualmente é uma rotina.
 O endereço pré-calculado atual é um endereço.
-A região de dados é um zona.
+A região de informações é um zona.
 O percorredor de contrações é um percorredor.
 A Região de Código é um zona.
 As variáveis globais predefinidas são umas variáveis globais.
@@ -5912,6 +5913,9 @@ Rotina para que se compile a próxima instrução usando um percorredor (demais clá
   Se o segmento inicial deste percorredor for alguma chamada de biblioteca externa,
     Compile a próxima instrução usando o percorredor (palavra-chave 'processe');
     Retorne.
+  Se o segmento inicial deste percorredor for alguma chamada de biblioteca externa (nova sintaxe),
+    Compile a próxima instrução usando o percorredor (palavra-chave 'chame');
+    Retorne.
   Se o segmento inicial deste percorredor for algum point,
     Compile a próxima instrução usando o percorredor (palavra-chave 'aponte');
     Retorne.
@@ -6098,13 +6102,79 @@ Função para que se determine se um tipo é valor empilhável:
   Diga não.
 
 Função para que se determine se uma string é alguma chamada de biblioteca externa:
-  \Se a string for "chame", diga sim.
+  Se a string for "processe", diga sim.  
+  Diga não.
+
+Função para que se determine se uma string é alguma chamada de biblioteca externa (nova sintaxe):
+  Se a string for "chame", diga sim.
   Se a string for "invoque", diga sim.
-  \Se a string for "acione", diga sim.
-  Se a string for "processe", diga sim.
+  Diga não.
+
+Função para que se determine se uma string é alguma chamada de biblioteca externa (sintaxe intuitiva):
+  Se a string for "passe", diga sim.
+  Se a string for "repasse", diga sim.
   \Se a string for "informe", diga sim.
   \ no caso de comandos como "repasse os parâmetros x e y e z para a função "FunctionName" da biblioteca "MyLibrary.dll"
+  \Ainda não implementado
   Diga não.
+
+Rotina para que se compile a próxima instrução usando um percorredor (palavra-chave 'chame'):
+  Se existir algum problema de compilação, retorne.
+  Mova o percorredor (usando diretrizes de compilação).
+  Se o segmento inicial deste percorredor não for algum artigo definido,
+    \Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
+    Atribua "Código de Erro #999. O Compilador esperava encontrar um artigo definido, mas encontrou: " junto com o segmento inicial deste percorredor junto com "." para a string de erro;
+    Retorne.
+  Se o segmento inicial deste percorredor for algum artigo definido,
+    Mova o percorredor (usando diretrizes de compilação).
+  Se o segmento inicial deste percorredor não for "função",
+    \Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
+    Atribua "Código de Erro #999. O Compilador esperava encontrar 'função', mas encontrou: " junto com o segmento inicial deste percorredor junto com "." para a string de erro;
+    Retorne.
+  Se o segmento inicial deste percorredor for "função", 
+    Mova o percorredor (usando diretrizes de compilação).
+  Se o segmento inicial deste percorredor não for alguma string literal,
+    \Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
+    Atribua "Código de Erro #999. Nomes de funções devem ser escritos entre aspas." para a string de erro;
+    Retorne.
+  Atribua o segmento inicial deste percorredor para uma string.
+  Remova as aspas dessa string.
+  Mova o percorredor (usando diretrizes de compilação).
+  Se o segmento inicial deste percorredor não for "da",
+    \Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
+    Atribua "Código de Erro #999. O Compilador esperava encontrar 'da', mas encontrou: " junto com o segmento inicial deste percorredor junto com "." para a string de erro;
+    Retorne.
+  Mova o percorredor (usando diretrizes de compilação).
+  Se o segmento inicial deste percorredor não for "biblioteca",
+    \Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
+    Atribua "Código de Erro #999. O Compilador esperava encontrar 'biblioteca', mas encontrou: " junto com o segmento inicial deste percorredor junto com "." para a string de erro;
+    Retorne.
+  Mova o percorredor (usando diretrizes de compilação).
+  Se o segmento inicial deste percorredor não for alguma string literal,
+    Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
+    Apresente uma mensagem de erro contendo 
+      "Código de Erro #142. Nomes de bibliotecas devem ser escritos entre aspas. Encontrado: " 
+      junto com o segmento inicial deste percorredor seguido de "." junto com o texto CRLF e o percorredor;
+    Retorne.
+  Atribua o segmento inicial deste percorredor para uma segunda string.
+  \Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout.
+  Remova as aspas dessa segunda string.
+  Mova o percorredor (usando diretrizes de compilação).
+  Adicione uma função para as DLLs usando a segunda string e a string.
+  Se o segmento inicial deste percorredor for "com",
+    Compile a próxima instrução usando o percorredor (palavra-chave 'processe' - cláusula com).
+  Se o segmento inicial deste percorredor for "usando",
+    Compile a próxima instrução usando o percorredor (palavra-chave 'processe' - cláusula com).
+  Se o segmento inicial deste percorredor for alguma palavra-chave de devolução,
+    Compile a próxima instrução usando o percorredor retornando um termo (palavra-chave 'processe' - cláusula retornando).
+  Adicione um fragmento usando a etiqueta de demanda externa e a função.
+  Se o termo estiver vazio, retorne.
+  Se a variável deste termo for inexistente,
+    Apresente a mensagem de erro contendo 
+      "Código de Erro #143. A variável do termo '" junto com a frase deste termo 
+      seguido de "' não pode ser localizada." junto com o texto CRLF e o percorredor;
+    Retorne.
+  Adicione um segundo fragmento usando a etiqueta de obtenção do registrador EAX e a variável deste termo.
 
 Rotina para que se compile a próxima instrução usando um percorredor (palavra-chave 'processe'):
   Se existir algum problema de compilação, retorne.
@@ -6640,10 +6710,10 @@ Rotina para que se compile um endereço da pasta (endereço): \ #013
   Enderece as DLLs usando o endereço.
   Atribua o endereço menos a endereço base desta Seção de DLLs à quantidade de caracteres desta Seção de DLLs.
   Arredonde o endereço para cima usando o múltiplo imediato de 4096.
-  Atribua o endereço à endereço base desta Região de Dados.
+  Atribua o endereço à endereço base desta Região de Informações.
   Enderece as variáveis globais usando o endereço.
   Enderece os valores literais usando o endereço.
-  Atribua o endereço menos a endereço base desta Região de Dados à quantidade de caracteres desta Região de Dados.
+  Atribua o endereço menos a endereço base desta região de informações à quantidade de caracteres desta Região de Informações.
   Arredonde o endereço para cima usando o múltiplo imediato de 4096.
   Atribua o endereço à endereço base desta Região de Código.
   \ Uma zona é uma estrutura com um endereço base, uma quantidade de caracteres e um tamanho.
@@ -7342,8 +7412,8 @@ Rotina para que se arredonde tamanhos de zona para cima;
 Rotina para que se arredonde para cima tamanhos de zona:
   Atribua a quantidade de caracteres desta seção de DLLs ao tamanho desta seção de DLLs.
   Arredonde para cima o tamanho desta seção de DLLs usando o múltiplo imediato de 4096.
-  Atribua a quantidade de caracteres desta região de dados ao tamanho desta região de dados.
-  Arredonde para cima o tamanho desta região de dados  usando o múltiplo imediato de 4096.
+  Atribua a quantidade de caracteres desta região de informações ao tamanho desta Região de Informações.
+  Arredonde para cima o tamanho desta região de informações  usando o múltiplo imediato de 4096.
   Atribua a quantidade de caracteres desta região de código ao tamanho desta região de código.
   Arredonde para cima o tamanho desta região de código  usando o múltiplo imediato de 4096.
 
@@ -7376,7 +7446,7 @@ Rotina para que se inicialize um Cabeçalho PE (cabeçalho opcional):
   Atribua 267 [$010B] ao MagicNumber deste Cabeçalho PE.
   \The magic number for PE32+ executables is $020B [523]
   Atribua a quantidade de caracteres desta Região de Código ao SizeOfCodeInFile deste Cabeçalho PE.
-  Atribua a quantidade de caracteres desta Região de Dados ao SizeOfInitializedDataInFile deste Cabeçalho PE.
+  Atribua a quantidade de caracteres desta região de informações ao SizeOfInitializedDataInFile deste Cabeçalho PE.
   Atribua 0 ao SizeOfUninitializedDataInFile deste Cabeçalho PE.
   Encontre uma rotina usando 
     "~Inicialize antes da execução e Execute o programa e Finalize após execução" e 
@@ -7388,7 +7458,7 @@ Rotina para que se inicialize um Cabeçalho PE (cabeçalho opcional):
     Retorne.
   Atribua o endereço desta rotina menos o image base ao AddressOfEntryPointInMemory deste Cabeçalho PE.
   Atribua o Endereço Base desta Região de Código ao AddressOfCodeInMemory deste Cabeçalho PE. \BaseOfCode
-  Atribua o Endereço Base desta Região de Dados ao AddressOfInitializedDataInMemory deste Cabeçalho PE. \BaseOfData
+  Atribua o Endereço Base desta região de informações ao AddressOfInitializedDataInMemory deste Cabeçalho PE. \BaseOfData
   Atribua o Image Base à ImageBase deste Cabeçalho PE.
   Atribua 4096 [$00001000] ao MemoryAlignment deste Cabeçalho PE. \ 4 KB
   Atribua 4096 [$00001000] ao FileAlignment deste Cabeçalho PE. \ 4 KB.
@@ -7410,7 +7480,7 @@ Rotina para que se inicialize um Cabeçalho PE (cabeçalho opcional):
 Rotina para que se atribua o tamanho do executável deste compilador para um tamanho:
   Atribua 4096 [section base] ao tamanho.
   Adicione o tamanho desta seção de DLLs para o tamanho.
-  Adicione o tamanho desta região de dados para o tamanho.
+  Adicione o tamanho desta região de informações para o tamanho.
   Adicione o tamanho desta região de código para o tamanho.
 
 Rotina para que se inicialize um Cabeçalho PE (informação da versão):
@@ -7442,10 +7512,10 @@ Rotina para que se inicialize um Cabeçalho PE (Seção de DLLs):
 Rotina para que se inicialize um Cabeçalho PE (seção de dados):
   Atribua "data " para uma string.
   Copie bytes desde o caractere inicial desta string para o endereçamento deste nome desta Data Section deste Cabeçalho PE por 6.
-  Atribua a quantidade de caracteres desta região de dados ao SizeInBytes desta Data Section deste Cabeçalho PE.
-  Atribua o endereço base desta região de dados ao AddressInMemory desta Data Section deste Cabeçalho PE.
-  Atribua a quantidade de caracteres desta região de dados ao SizeInFile desta Data Section deste Cabeçalho PE.
-  Atribua o endereço base desta região de dados ao AddressInFile desta Data Section deste Cabeçalho PE.
+  Atribua a quantidade de caracteres desta região de informações ao SizeInBytes desta Data Section deste Cabeçalho PE.
+  Atribua o endereço base desta região de informações ao AddressInMemory desta Data Section deste Cabeçalho PE.
+  Atribua a quantidade de caracteres desta região de informações ao SizeInFile desta Data Section deste Cabeçalho PE.
+  Atribua o endereço base desta região de informações ao AddressInFile desta Data Section deste Cabeçalho PE.
   Atribua -1073741760 [$C0000040] para as Characteristics desta Data Section deste Cabeçalho PE.
   \ inicializado, legível, gravável
 
